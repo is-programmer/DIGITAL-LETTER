@@ -1453,156 +1453,10 @@ createNumberTree();
 
 
 /* =========================
-   信件內容
+   通用信件（輸入無效代碼時顯示）
 ========================= */
 
-const messages = {
-
-    a: `
-籃偲瑜，聖誕節快樂！
-
-久沒見，這是打給你的第二封，因為第一封不見了，我按照回憶打的
-
-距離上次見面也有一年多了吧，過好快，不知道沒見面的這一年過得好不好，感覺你的限動都是什麼神秘的抱怨，記性不好也沒記得其他內容，喔你去香港玩，老羨慕了，溜冰原本說要找你結果一直沒空，這就是成年人的世界嗎？好希望盧哥再上來一次喔，但他現在可能不太敢帶學生了，希望學妹趕快好，不然他可能會一直難過
-
-不知道下次什麼時候會見面，我們就都好好照顧好自己吧，健健康康的才能有更多機會見面，當然我們的系排也要健健康康的
-
-Merry Christmas！
-    `,
-
-    b: `
-黃亭嘉，聖誕快樂！
-
-土雞雞，今年都沒去找你玩，只有在火車站浪漫邂逅一次而已，嘖嘖嘖
-
-好消息是今年我找到了美好的帥哥作為喜歡的對象，我的感覺是對的，以前的都只是喜歡跟他們玩而已不是真的喜歡，但這個真的不一樣，雖然不是愛情的那種，但我對他真的是被吸引的那種欣賞，在我跟他很不太熟的時候就想主動找他玩了，真的不一樣，而且跟你說，限動那個送我雞排的帥哥就是他，雖然他讓我覺得他沒有談戀愛的慾望，但我同學說他之前有那個送女生早餐的前科，嘖嘖嘖
-
-啊今年你也是成功的邁向了奔三的路途了，但我覺得時間好怪，距離你生日才過不到一個月，我感覺已經超久了，如果很忙不是應該覺得時間過很慢嗎？
-
-我也不知道還有什麼要說，祝期末all pass，祝99，祝從你看到這句的這一秒開始都心想事成，不要再做被噴到的夢了
-
-那個夢到底是什麼東東？？？
-
-Merry Christmas！
-    `,
-
-    c: `
-沈韻亭，聖誕快樂！
-    
-沈姐你又偷偷吃蔥，我想想要跟你說什麼，你有沒有去看恩密的表演了，直接從AAA四百萬觀看的那個影片開始看就好了，我想想，每個專輯推一首收錄曲的話：
-
-出道專主打o.o和tank必聽，第一次回歸我覺得聽感上dice比出道曲好聽，但出道曲真的很宏大而且把世界觀架起來，cool是我以前最喜歡的一首nmixx抒情
-
-第一張專輯主打lmlt 其實我沒有到很熟收錄，HOME吧，下一個是派對鐘，高中那時候超喜歡但感覺沒什麼喜歡，還被公司冷凍好幾年，雲霄飛車就夢核嗎不知道，真的是先行曲的感覺，接下來向你走來的神是Fe3O4三部曲（接下來我應該都哼的出來
-
-Break神專不多說，每一首都超好聽，硬選就破牆最喜歡吧，stick out 的beat beat 就是AAA表演的第二首，喔對了很多恩密的收錄也都有編舞，演唱會影片有，第三部是forward 主打當初很多人說好聽，可能是編曲就那個背景音吧，但我覺得有點太念經了嗎？三星可能比他略好一點，但我會溺愛，這張的先行高馬舞蹈超藝術，ocean 夢幻到就算很好聽我還是不知道怎麼唱而且疊超多層的感覺
-
-再來你很幸運的遇到了藍情三部曲結尾，第一張正規專Blue Valentine 主打mv中間那段影片是真的倒放的，啾還去學了對口型和發音，去年年末舞台有現場表演倒轉，收錄過半我都喜歡，sharp of love, adore U, RICO, podium，但我覺得最爽的還是先行曲轉轉
-
-然後Heavy Senerade權威不必多言，其中先行的漸強你可以去看歌詞翻譯，一堆音樂用語，然後你可以先去找這次專輯的預告片，最後一段音樂是收錄LOUD的，就一整個情感豐沛砸你臉上，而且這首是莉皇作詞的嘖嘖嘖，這三首超頂但另外三首不戳我
-
-依舊第三部Strange Muse，主打長願的mv是大家分工設計這場派對，我覺得專輯名是這個意思不知道猜的，然後這張RudE TaLK我覺得好聽，另外三首是他們的小分隊曲，我覺得月亮代表我的sing非常好聽，想回去小提琴練主旋律，另外兩個分隊歌我覺得要配舞蹈
-
-你以為結束了嗎耨耨耨，接下來是兩個我喜歡的，單曲，Kiss和Funky Glitter Christmas ，他們還有其他合作曲和翻唱太多了下次再推給你
-
-你一定是我打最多字的了，雖然這些跟你的聖誕節也沒什麼關係欸嘿，就祝你期末歐趴，沈姐強強強
-
-Merry Christmas！
-    `,
-
-    d: `
-朱翊禎，聖誕快樂！
-
-久沒見，同為讀科大，感覺你的比較好玩，看到有人被大學好好對待著就好了，優嘎噠
-
-我性能不太好的記性裡主要是你找各個老師和朋友拍影片，那個交換睡衣看起來很好玩，還有很久沒更新的電子哥和什麼ㄧㄢˋㄌㄧㄥˊ嗎？有點久遠了，很久沒見到你有趣的靈魂本魂了，嘖嘖嘖
-
-最後祝一下你期末歐趴然後系排數一數二輕輕鬆鬆，2027小人退散
-
-Merry Christmas！
-    `,
-
-    e: `
-李翊瑄，聖誕快樂！
-
-我感覺畢業之後的見面頻繁度比我想像中的還要高，這次讀大學已經刷新了歷史最長時長，請用戶繼續努力保持下去喔
-
-然後我要嚴厲斥責，當初退遊跑第一個喔，說什麼手機容量不夠了，我手機容量不夠刪了好幾次照片都能留著了，你就是沒有心，但也恭喜你當前段位已經比我高了，我這個賽季打到鉑金一滿星而已，沒打晉級賽
-
-好啦祝你這次的大學旅途順順利利，拿下系排一輕輕鬆鬆，2027見到你的各位男朋友和老公和女朋友和老婆和各種曖昧對象不論物種
-
-Merry Christmas！
-    `,
-
-    f: `
-陳姿伶，聖誕快樂！
-
-久沒見，一年多了吧，雖然你常跑來台北但也沒揪過唉唉唉，都太忙了，之前看你Ted 那個開會都開那麼晚真的強強強，我根本雷霆大睡，而且你考試考那麼高還有空去比客語很扯欸，為什麼感覺我都沒幹嘛就不夠休息了，但你看起來精神特別好，羨慕極了
-
-但還是要好好照顧身體啦，雖然我感覺我比較需要，最後就祝你考試都high pass，2027心想事成吧，然後打破大二聖誕魔咒早早找到帥哥在一起
-
-Merry Christmas！
-    `,
-
-    g: `
-羅心綸，聖誕快樂！
-
-沒想到搬出去之後還可以每週固定見面，連暑假上班都還會出來玩，真好真好，快把我的宅宅戒掉了，敢不敢下次去爭鮮打工吃員工餐
-
-跟你不知道有什麼好寫的，每天講的話都沒什麼營養，當初我們離開614，宿舍少了一個無關緊要的你，但我失去了我抖音搭子的耶路撒冷了唉唉唉
-
-好啦祝你打破大二聖誕魔咒早早脫單，不要性別卡太死，太晚教你媽媽會擔心你，感覺你急需去國外一趟學學你哥，然後祝你歐趴，尤其是第二次挑戰電工原理
-
-Merry Christmas！
-    `,
-
-    h: `
-陳杏宜，聖誕快樂！
-
-不知道欸，感覺每天都跟你講太多話了，也沒有久沒見不知道有什麼要講的，之後要跟禿髮一起做專題喔，特別好
-
-不是真的想不到要講什麼，祝你早日找到美好的大帥哥符合你獨特的要求的，明年不用常常戒酒，最後分享一首跟杜康有關的詩好了
-
-李白的襄陽歌
-
-落日欲沒峴山西，倒著接蘺花下迷。
-襄陽小兒齊拍手，攔街爭唱《白銅鞮》。
-旁人借問笑何事，笑殺山公醉似泥。
-鸕鶿杓，鸚鵡杯。
-百年三萬六千日， 一日須傾三百杯。
-遙看漢水鴨頭綠，恰似葡萄初醱醅。
-此江若變作春酒，壘曲便築糟丘臺。
-千金駿馬換小妾，醉坐雕鞍歌《落梅》。
-車旁側掛一壺酒，鳳笙龍管行相催。
-咸陽市中嘆黃犬，何如月下傾金罍？
-君不見晉朝羊公一片石，龜頭剝落生莓苔。
-淚亦不能爲之墮，心亦不能爲之哀。
-清風朗月不用一錢買，玉山自倒非人推。
-舒州杓，力士鐺，李白與爾同死生。
-襄王雲雨今安在？江水東流猿夜聲。
-
-Merry Christmas！
-    `,
-
-    i: `
-葉育佑，聖誕快樂！
-
-雖然你沒有說想要收到我的卡片，但我需要一個空間展現我對你的感激之情，但先讓我廢話一下，你都看到這裡了應該不會隨便關掉
-
-我們也差不多認識一年了，好感慨喔那時候為了學士班聯隊奔波，而且那時候我去找你們三個的時候超緊張的，群組還只有你會理我而已，嘖嘖嘖，然後跟你講個事情好了，我印象中有一次在排練進場的時候你好像有叫我，但那時候不熟我也不確定是不是聽錯就當沒聽到了，但是但是這是我印象中唯一一次假裝沒看到，其他次沒看到是真的
-
-然後來講講感謝的事情，嘖嘖嘖有夠多，除了學士班聯隊的公事外，那時候閉幕你還幫我們拿旗子讓我們去玩，根本大好人。還有在桌球課你有問過我要不要喝飲料，雖然不知道你是不是客套問的，但我那時候真的還有一瓶飲料。還有什麼教我桌球，請我吃宵夜這些種種，超級無敵感謝
-
-我無以為報，只能讓你榮升我在北科第一個不是班上的朋友了。最後就祝你期末都high pass，有對象就跟對象99，沒對象就享受單身生活直到找到，以後都遇到好老師好組員，劍道比賽不要被風水debuff ，各種順順利利
-
-真的我是真的很感謝你這一年大大小小的事情，希望明年還跟你當好朋友，如果你覺得不想要也沒關係的，我會四十五度角悲傷望月而已
-
-不知道你會不會收到的信
-
-Merry Christmas！
-    `,
-
-    other: `
+const OTHER_MESSAGE = `
 Ho Ho Ho!
 
 Merry Chrismax!
@@ -1611,8 +1465,7 @@ Merry Chrismax!
 願每一天都有值得期待的小事。
 
 Have a wonderful Christmas!
-    `
-};
+`;
 
 
 /* =========================
@@ -1622,12 +1475,11 @@ Have a wonderful Christmas!
 let busy = false;
 let showFortuneAfterClose = false;
 
-function submitCode() {
+async function submitCode() {
 
     if(busy) return;
 
     const input = document.getElementById("code").value.trim();
-
     const error = document.getElementById("error");
 
     if(input === "") {
@@ -1635,45 +1487,62 @@ function submitCode() {
         return;
     }
 
-    const code = input.toLowerCase();
+    busy = true;
+    error.textContent = "CONNECTING...";
 
-    let message;
+    try {
+        const loginResponse = await fetch(
+            "https://digital-latter.is-programmer.workers.dev/api/login",
+            {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ code: input.toLowerCase() })
+            }
+        );
 
-    if(code === "a0909625707") {
-        message = messages.a;
+        if(!loginResponse.ok) {
+            if(loginResponse.status === 401) {
+                error.textContent = "";
+                showFortuneAfterClose = false;
+                busy = false;
+                openLetter(OTHER_MESSAGE);
+                return;
+            }
+            throw new Error("LOGIN_FAILED");
+        }
+
+        const loginData = await loginResponse.json();
+        if(!loginData.success || !loginData.token) {
+            throw new Error("LOGIN_FAILED");
+        }
+
+        const letterResponse = await fetch(
+            "https://digital-latter.is-programmer.workers.dev/api/letter",
+            {
+                method: "GET",
+                headers: { "Authorization": `Bearer ${loginData.token}` }
+            }
+        );
+
+        if(!letterResponse.ok) {
+            throw new Error("LETTER_FAILED");
+        }
+
+        const letterData = await letterResponse.json();
+        if(!letterData.success || typeof letterData.content !== "string") {
+            throw new Error("LETTER_FAILED");
+        }
+
+        error.textContent = "";
         showFortuneAfterClose = true;
-    } else if(code === "tj1017tj") {
-        message = messages.b;
-        showFortuneAfterClose = true;
-    } else if(code === "sara951008") {
-        message = messages.c;
-        showFortuneAfterClose = true;
-    } else if(code === "chuuuuuu1022") {
-        message = messages.d;
-        showFortuneAfterClose = true;
-    } else if(code === "astrid108073") {
-        message = messages.e;
-        showFortuneAfterClose = true;
-    } else if(code === "zilingchen96") {
-        message = messages.f;
-        showFortuneAfterClose = true;
-    } else if(code === "t114300105") {
-        message = messages.g;
-        showFortuneAfterClose = true;
-    } else if(code === "t114820018") {
-        message = messages.h;
-        showFortuneAfterClose = true;
-    } else if(code === "t114830048") {
-        message = messages.i;
-        showFortuneAfterClose = true;
-    } else {
-        message = messages.other;
-        showFortuneAfterClose = false;
+        busy = false;
+        openLetter(letterData.content);
+
+    } catch(errorObject) {
+        console.error(errorObject);
+        busy = false;
+        error.textContent = "CONNECTION ERROR - PLEASE TRY AGAIN";
     }
-
-    error.textContent = "";
-
-    openLetter(message);
 }
 
 
@@ -1692,7 +1561,7 @@ function openLetter(message) {
     const paper = document.getElementById("paper");
     const closeBtn = document.getElementById("closeBtn");
 
-    document.getElementById("letterMessage").innerHTML = message;
+    document.getElementById("letterMessage").textContent = message;
 
     room.classList.add("active");
     letterScene.classList.add("show");
